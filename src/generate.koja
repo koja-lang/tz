@@ -36,7 +36,7 @@ impl Koja.Task for Generate
     end
 
     File.mkdir_p(DATA_DIR)
-      rescue message -> fail "cannot create #{DATA_DIR}: #{message}"
+      rescue message -> fail "cannot create #{DATA_DIR}: #{message}" end
 
     region_names: List<String> = List.new()
 
@@ -70,7 +70,7 @@ priv const OTHER_REGION: String = "other"
 priv def pack_zone(zone: String) -> String ! String
   path = "#{BUILD_DIR}/zoneinfo/#{zone}"
   bytes = File.read_binary(path)
-    rescue message -> fail "cannot read #{path}: #{message}"
+    rescue message -> fail "cannot read #{path}: #{message}" end
   rules = try read_tzif(zone, bytes)
   packed = pack(rules)
 
@@ -253,12 +253,12 @@ priv def quote(text: String) -> String
 end
 
 priv def read_text(path: String) -> String ! String
-  File.read(path) rescue message -> fail "cannot read #{path}: #{message}"
+  File.read(path) rescue message -> fail "cannot read #{path}: #{message}" end
 end
 
 priv def write_text(path: String, content: String) ! String
   File.write(path, content)
-    rescue message -> fail "cannot write #{path}: #{message}"
+    rescue message -> fail "cannot write #{path}: #{message}" end
 
   ()
 end

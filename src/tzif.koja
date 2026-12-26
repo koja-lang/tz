@@ -65,7 +65,7 @@ priv def read_tzif(identifier: String, bytes: Binary) -> Rules ! String
 
   footer = try read_footer(bytes, footer_at, identifier)
   final = parse_posix_rule(footer)
-    rescue message -> fail "#{identifier}: #{message}"
+    rescue message -> fail "#{identifier}: #{message}" end
 
   Rules{
     final: final,
@@ -129,7 +129,7 @@ priv def read_footer(bytes: Binary, at: Int, identifier: String)
   end
 
   bytes.slice(Range{start: at + 1, stop: stop - 1}).to_string()
-    rescue _ -> fail "#{identifier}: TZif footer is not UTF-8"
+    rescue _ -> fail "#{identifier}: TZif footer is not UTF-8" end
 end
 
 priv def tzif_byte(bytes: Binary, at: Int) -> Int

@@ -139,9 +139,9 @@ end
 
 priv def unpack_int(text: String) -> Int
   Int.parse(text)
-    rescue _ -> Kernel.panic(
-      "TZ: `#{text}` is not an integer in packed zone data",
-    )
+    rescue _ ->
+      Kernel.panic("TZ: `#{text}` is not an integer in packed zone data")
+    end
 end
 
 # Whole seconds since the epoch, floored.
