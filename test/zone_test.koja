@@ -3,15 +3,15 @@ alias Test.require
 alias TimeZone.Offset
 alias TimeZone.Resolution
 
-priv fn at(seconds: Int) -> Timestamp
+priv def at(seconds: Int) -> Timestamp
   Timestamp.new(seconds, TimeUnit.Seconds)
 end
 
-priv fn offset(seconds: Int) -> Offset
+priv def offset(seconds: Int) -> Offset
   Offset{seconds: seconds}
 end
 
-priv fn local(year: Int, month: Int, day: Int, hour: Int, minute: Int)
+priv def local(year: Int, month: Int, day: Int, hour: Int, minute: Int)
   -> LocalDateTime
 
   Date{day: day, month: month, year: year}.at(

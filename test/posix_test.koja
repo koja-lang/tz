@@ -2,7 +2,7 @@ alias Test.require
 alias TimeZone.Offset
 alias TimeZone.Rule
 
-priv fn point(month: Int, week: Int, weekday: Weekday, seconds: Int)
+priv def point(month: Int, week: Int, weekday: Weekday, seconds: Int)
   -> Rule.Point
 
   Rule.Point{month: month, seconds: seconds, week: week, weekday: weekday}

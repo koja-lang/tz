@@ -16,7 +16,7 @@ priv const DEFAULT_TRANSITION_SECONDS: Int = 7_200
 priv const SECONDS_PER_HOUR: Int = 3_600
 priv const SECONDS_PER_MINUTE: Int = 60
 
-priv fn parse_posix_rule(text: String) -> Rule ! String
+priv def parse_posix_rule(text: String) -> Rule ! String
   chars = text.codepoints()
   after_std = try scan_name(chars, 0, text)
   (std_west, after_offset) = try scan_offset(chars, after_std, text)
@@ -51,7 +51,7 @@ priv fn parse_posix_rule(text: String) -> Rule ! String
 end
 
 # A daylight offset read as seconds east of UTC.
-priv fn scan_signed_offset(chars: List<String>, start: Int, text: String)
+priv def scan_signed_offset(chars: List<String>, start: Int, text: String)
   -> (Int, Int) ! String
 
   (west, next) = try scan_offset(chars, start, text)
@@ -60,7 +60,9 @@ end
 
 # A zone name, either quoted as `<...>` or three or more letters.
 # Returns the index after the name.
-priv fn scan_name(chars: List<String>, start: Int, text: String) -> Int ! String
+priv def scan_name(chars: List<String>, start: Int, text: String)
+  -> Int ! String
+
   if char_at(chars, start) == "<"
     index = start + 1
 
@@ -89,7 +91,7 @@ priv fn scan_name(chars: List<String>, start: Int, text: String) -> Int ! String
 end
 
 # `[+-]hh[:mm[:ss]]`. Returns the signed seconds and the index after.
-priv fn scan_offset(chars: List<String>, start: Int, text: String)
+priv def scan_offset(chars: List<String>, start: Int, text: String)
   -> (Int, Int) ! String
 
   (negative, after_sign) =
@@ -107,7 +109,7 @@ priv fn scan_offset(chars: List<String>, start: Int, text: String)
 end
 
 # `:nn` when present, otherwise zero and the same index.
-priv fn scan_optional_part(chars: List<String>, start: Int, text: String)
+priv def scan_optional_part(chars: List<String>, start: Int, text: String)
   -> (Int, Int) ! String
 
   char_at(chars, start) == ":"
@@ -116,7 +118,7 @@ priv fn scan_optional_part(chars: List<String>, start: Int, text: String)
 end
 
 # `Mm.w.d[/time]`. Returns the point and the index after it.
-priv fn scan_point(chars: List<String>, start: Int, text: String)
+priv def scan_point(chars: List<String>, start: Int, text: String)
   -> (Rule.Point, Int) ! String
 
   after_m = try expect(chars, start, "M", text)
@@ -144,7 +146,7 @@ priv fn scan_point(chars: List<String>, start: Int, text: String)
 end
 
 # One or more decimal digits. Returns the value and the index after.
-priv fn scan_number(chars: List<String>, start: Int, text: String)
+priv def scan_number(chars: List<String>, start: Int, text: String)
   -> (Int, Int) ! String
 
   index = start
@@ -162,7 +164,7 @@ priv fn scan_number(chars: List<String>, start: Int, text: String)
   (value, index)
 end
 
-priv fn expect(chars: List<String>, at: Int, wanted: String, text: String)
+priv def expect(chars: List<String>, at: Int, wanted: String, text: String)
   -> Int ! String
 
   if char_at(chars, at) != wanted
@@ -172,21 +174,21 @@ priv fn expect(chars: List<String>, at: Int, wanted: String, text: String)
   at + 1
 end
 
-priv fn offset_start?(chars: List<String>, at: Int) -> Bool
+priv def offset_start?(chars: List<String>, at: Int) -> Bool
   char = char_at(chars, at)
   char == "+" or char == "-" or digit_at?(chars, at)
 end
 
 # `String.digit?` and `alpha?` are true for an empty string, so the
 # end of the text is checked before the predicate runs.
-priv fn digit_at?(chars: List<String>, at: Int) -> Bool
+priv def digit_at?(chars: List<String>, at: Int) -> Bool
   match chars.get(at)
     Option.Some(char) -> char.digit?()
     Option.None -> false
   end
 end
 
-priv fn alpha_at?(chars: List<String>, at: Int) -> Bool
+priv def alpha_at?(chars: List<String>, at: Int) -> Bool
   match chars.get(at)
     Option.Some(char) -> char.alpha?()
     Option.None -> false
@@ -195,7 +197,7 @@ end
 
 # The character at `at`, or an empty string past the end so every
 # comparison against a real character fails.
-priv fn char_at(chars: List<String>, at: Int) -> String
+priv def char_at(chars: List<String>, at: Int) -> String
   match chars.get(at)
     Option.Some(char) -> char
     Option.None -> ""

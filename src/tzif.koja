@@ -24,7 +24,7 @@ priv struct TzifCounts
   types: Int
 end
 
-priv fn read_tzif(identifier: String, bytes: Binary) -> Rules ! String
+priv def read_tzif(identifier: String, bytes: Binary) -> Rules ! String
   if bytes.slice(Range{start: 0, stop: 3}).to_string().unwrap() != MAGIC
     fail "#{identifier}: not a TZif file"
   end
@@ -75,7 +75,7 @@ priv fn read_tzif(identifier: String, bytes: Binary) -> Rules ! String
   }
 end
 
-priv fn read_counts(bytes: Binary, at: Int) -> TzifCounts
+priv def read_counts(bytes: Binary, at: Int) -> TzifCounts
   TzifCounts{
     chars: int32(bytes, at + 40),
     is_std: int32(bytes, at + 24),
@@ -87,7 +87,7 @@ priv fn read_counts(bytes: Binary, at: Int) -> TzifCounts
 end
 
 # The UT offset of every local time type record, in file order.
-priv fn read_type_offsets(bytes: Binary, at: Int, count: Int) -> List<Offset>
+priv def read_type_offsets(bytes: Binary, at: Int, count: Int) -> List<Offset>
   offsets: List<Offset> = List.new()
   index = 0
 
@@ -101,7 +101,7 @@ priv fn read_type_offsets(bytes: Binary, at: Int, count: Int) -> List<Offset>
   offsets
 end
 
-priv fn type_offset(offsets: List<Offset>, index: Int, identifier: String)
+priv def type_offset(offsets: List<Offset>, index: Int, identifier: String)
   -> Offset ! String
 
   match offsets.get(index)
@@ -111,7 +111,7 @@ priv fn type_offset(offsets: List<Offset>, index: Int, identifier: String)
 end
 
 # The POSIX TZ string between the two newlines that end the file.
-priv fn read_footer(bytes: Binary, at: Int, identifier: String)
+priv def read_footer(bytes: Binary, at: Int, identifier: String)
   -> String ! String
 
   if tzif_byte(bytes, at) != 10
@@ -132,7 +132,7 @@ priv fn read_footer(bytes: Binary, at: Int, identifier: String)
     rescue _ -> fail "#{identifier}: TZif footer is not UTF-8"
 end
 
-priv fn tzif_byte(bytes: Binary, at: Int) -> Int
+priv def tzif_byte(bytes: Binary, at: Int) -> Int
   match bytes.at(at)
     Option.Some(value) ->
       value
@@ -142,17 +142,17 @@ priv fn tzif_byte(bytes: Binary, at: Int) -> Int
   end
 end
 
-priv fn int32(bytes: Binary, at: Int) -> Int
+priv def int32(bytes: Binary, at: Int) -> Int
   big_endian(bytes, at, 4)
 end
 
-priv fn int64(bytes: Binary, at: Int) -> Int
+priv def int64(bytes: Binary, at: Int) -> Int
   big_endian(bytes, at, 8)
 end
 
 # A signed big-endian integer of `size` bytes. The first byte is read
 # as signed so every partial value stays inside `Int`.
-priv fn big_endian(bytes: Binary, at: Int, size: Int) -> Int
+priv def big_endian(bytes: Binary, at: Int, size: Int) -> Int
   first = tzif_byte(bytes, at)
   value = first >= 128 ? first - 256 : first
   index = 1

@@ -23,7 +23,7 @@ priv const FIELD: String = ";"
 priv const ITEM: String = ","
 priv const DAYS_PER_WEEK: Int = 7
 
-priv fn pack(rules: Rules) -> String
+priv def pack(rules: Rules) -> String
   fields: List<String> = ["#{rules.initial.seconds}", pack_rule(rules.final)]
 
   for transition in rules.transitions
@@ -35,7 +35,7 @@ priv fn pack(rules: Rules) -> String
   String.join(fields, FIELD)
 end
 
-priv fn unpack(identifier: String, text: String) -> Rules
+priv def unpack(identifier: String, text: String) -> Rules
   fields = text.split(FIELD)
   initial = unpack_int(field(fields, 0, text))
   final = unpack_rule(field(fields, 1, text), text)
@@ -57,7 +57,7 @@ priv fn unpack(identifier: String, text: String) -> Rules
   }
 end
 
-priv fn pack_rule(rule: Rule) -> String
+priv def pack_rule(rule: Rule) -> String
   match rule.daylight
     Option.None ->
       "#{rule.standard.seconds}"
@@ -65,20 +65,22 @@ priv fn pack_rule(rule: Rule) -> String
     Option.Some(daylight) ->
       String.join(
         [
-          "#{rule.standard.seconds}", "#{daylight.offset.seconds}",
-          pack_point(daylight.start), pack_point(daylight.stop)
+          "#{rule.standard.seconds}",
+          "#{daylight.offset.seconds}",
+          pack_point(daylight.start),
+          pack_point(daylight.stop)
         ],
         ITEM,
       )
   end
 end
 
-priv fn pack_point(point: Rule.Point) -> String
+priv def pack_point(point: Rule.Point) -> String
   day = point.weekday.iso_number() % DAYS_PER_WEEK
   "#{point.month}#{ITEM}#{point.week}#{ITEM}#{day}#{ITEM}#{point.seconds}"
 end
 
-priv fn unpack_rule(text: String, whole: String) -> Rule
+priv def unpack_rule(text: String, whole: String) -> Rule
   items = text.split(ITEM)
   standard = Offset{seconds: unpack_int(field(items, 0, whole))}
 
@@ -101,7 +103,7 @@ priv fn unpack_rule(text: String, whole: String) -> Rule
   end
 end
 
-priv fn unpack_point(items: List<String>, start: Int, whole: String)
+priv def unpack_point(items: List<String>, start: Int, whole: String)
   -> Rule.Point
 
   Rule.Point{
@@ -112,7 +114,7 @@ priv fn unpack_point(items: List<String>, start: Int, whole: String)
   }
 end
 
-priv fn unpack_transition(text: String, whole: String) -> Transition
+priv def unpack_transition(text: String, whole: String) -> Transition
   items = text.split(ITEM)
 
   if items.length() != 2
@@ -125,7 +127,7 @@ priv fn unpack_transition(text: String, whole: String) -> Transition
   }
 end
 
-priv fn field(items: List<String>, index: Int, whole: String) -> String
+priv def field(items: List<String>, index: Int, whole: String) -> String
   match items.get(index)
     Option.Some(item) ->
       item
@@ -135,7 +137,7 @@ priv fn field(items: List<String>, index: Int, whole: String) -> String
   end
 end
 
-priv fn unpack_int(text: String) -> Int
+priv def unpack_int(text: String) -> Int
   Int.parse(text)
     rescue _ -> Kernel.panic(
       "TZ: `#{text}` is not an integer in packed zone data",
@@ -143,14 +145,14 @@ priv fn unpack_int(text: String) -> Int
 end
 
 # Whole seconds since the epoch, floored.
-priv fn epoch_seconds(at: Timestamp) -> Int
+priv def epoch_seconds(at: Timestamp) -> Int
   micros = at.since_epoch.to_microseconds()
   quotient = micros / 1_000_000
   micros % 1_000_000 < 0 ? quotient - 1 : quotient
 end
 
 # The POSIX weekday number, 0 for Sunday through 6 for Saturday.
-priv fn weekday_from_posix(day: Int) -> Weekday
+priv def weekday_from_posix(day: Int) -> Weekday
   match day
     0 ->
       Weekday.Sunday

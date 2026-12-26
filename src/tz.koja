@@ -10,7 +10,7 @@ end
 Returns every identifier `zone` accepts. The zones in this release
 come first in sorted order, then their links in sorted order.
 """
-fn identifiers -> List<String>
+def identifiers -> List<String>
   zone_identifiers().concat(link_identifiers())
 end
 
@@ -27,7 +27,7 @@ keeps the identifier it was asked for, so `zone("US/Central")` and
 Fails with `TZ.Error.Unknown` for an identifier this release does not
 know. Identifiers are case sensitive.
 """
-fn zone(identifier: String) -> TimeZone ! Error
+def zone(identifier: String) -> TimeZone ! Error
   canonical =
     match link_target(identifier)
       Option.Some(target) -> target
