@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 The version follows the IANA tz database release, so `2026.4.0` carries tzdata
 `2026d`.
 
+## [2026.6.1] - 2026-12-27
+
+Requires Koja 0.22.0.
+
+### Changed
+
+- Update to use Koja 0.22 syntax.
+
 ## [2026.6.0] - 2026-11-08
 
 ### Changed

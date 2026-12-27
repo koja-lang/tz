@@ -3,7 +3,7 @@ alias TimeZone.Rule
 alias TimeZone.Rules
 alias TimeZone.Transition
 
-priv fn chicago_rules -> Rules
+priv def chicago_rules -> Rules
   Rules{
     final: Rule{
       daylight: Option.Some(Rule.Daylight{
