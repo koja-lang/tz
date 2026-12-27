@@ -2,7 +2,7 @@ alias Test.require
 alias TimeZone.Offset
 
 # A slim TZif file for America/Chicago from tzdata 2026d.
-priv const FIXTURE: String = "test/fixtures/America_Chicago"
+priv const FIXTURE = "test/fixtures/America_Chicago"
 
 test "read_tzif reads the 64-bit block of a slim TZif file"
   bytes = try require(File.read_binary(FIXTURE))

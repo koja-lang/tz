@@ -10,9 +10,9 @@ alias TimeZone.Transition
 #
 # This runs inside `koja run tz.generate` and nowhere else.
 
-priv const HEADER_SIZE: Int = 44
-priv const MAGIC: String = "TZif"
-priv const TIME_TYPE_SIZE: Int = 6
+priv const HEADER_SIZE = 44
+priv const MAGIC = "TZif"
+priv const TIME_TYPE_SIZE = 6
 
 # The six counts in a TZif header, in file order.
 priv struct TzifCounts
@@ -46,7 +46,7 @@ priv def read_tzif(identifier: String, bytes: Binary) -> Rules ! String
     counts.is_ut
 
   offsets = read_type_offsets(bytes, types_at, counts.types)
-  transitions: List<Transition> = List.new()
+  transitions: List<Transition> = []
   index = 0
 
   while index < counts.times
@@ -88,7 +88,7 @@ end
 
 # The UT offset of every local time type record, in file order.
 priv def read_type_offsets(bytes: Binary, at: Int, count: Int) -> List<Offset>
-  offsets: List<Offset> = List.new()
+  offsets: List<Offset> = []
   index = 0
 
   while index < count

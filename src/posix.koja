@@ -12,9 +12,9 @@ alias TimeZone.Rule
 #
 # This runs inside `koja run tz.generate` and nowhere else.
 
-priv const DEFAULT_TRANSITION_SECONDS: Int = 7_200
-priv const SECONDS_PER_HOUR: Int = 3_600
-priv const SECONDS_PER_MINUTE: Int = 60
+priv const DEFAULT_TRANSITION_SECONDS = 7_200
+priv const SECONDS_PER_HOUR = 3_600
+priv const SECONDS_PER_MINUTE = 60
 
 priv def parse_posix_rule(text: String) -> Rule ! String
   chars = text.codepoints()

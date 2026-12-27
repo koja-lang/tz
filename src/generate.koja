@@ -20,7 +20,7 @@ impl Koja.Task for Generate
       "packing #{zones.length()} zones and #{links.length()} links from tzdata #{version}",
     )
 
-    regions: Map<String, List<(String, String)>> = Map.new()
+    regions: Map<String, List<(String, String)>> = [:]
 
     for zone in zones
       packed = try pack_zone(zone)
@@ -29,7 +29,7 @@ impl Koja.Task for Generate
       entries =
         match regions.get(key)
           Option.Some(existing) -> existing
-          Option.None -> List.new()
+          Option.None -> []
         end
 
       regions = regions.put(key, entries.append((zone, packed)))
@@ -38,7 +38,7 @@ impl Koja.Task for Generate
     File.mkdir_p(DATA_DIR)
       rescue message -> fail "cannot create #{DATA_DIR}: #{message}" end
 
-    region_names: List<String> = List.new()
+    region_names: List<String> = []
 
     for (name, _) in regions
       region_names = region_names.append(name)
@@ -61,9 +61,9 @@ impl Koja.Task for Generate
   end
 end
 
-priv const BUILD_DIR: String = "build/tzdata"
-priv const DATA_DIR: String = "src/data"
-priv const OTHER_REGION: String = "other"
+priv const BUILD_DIR = "build/tzdata"
+priv const DATA_DIR = "src/data"
+priv const OTHER_REGION = "other"
 
 # Reads the zone's TZif file, packs it, and proves the packed text
 # decodes to the same rules.
@@ -87,8 +87,8 @@ priv def read_index(path: String)
   -> (List<String>, List<(String, String)>) ! String
 
   text = try read_text(path)
-  zones: List<String> = List.new()
-  links: List<(String, String)> = List.new()
+  zones: List<String> = []
+  links: List<(String, String)> = []
 
   for line in text.split("\n")
     words = line.split(" ").filter(word -> not word.empty?())
@@ -106,8 +106,8 @@ end
 
 # Links in name order, through a map from name to target.
 priv def sort_links(links: List<(String, String)>) -> List<(String, String)>
-  targets: Map<String, String> = Map.new()
-  names: List<String> = List.new()
+  targets: Map<String, String> = [:]
+  names: List<String> = []
 
   for (name, target) in links
     targets = targets.put(name, target)
@@ -147,7 +147,7 @@ priv def region_content(
   entries: List<(String, String)>,
 ) -> String
 
-  lines: List<String> = [
+  lines = [
     header(version),
     "",
     "priv def #{function_name(region)}(identifier: String) -> Option<String>",
@@ -169,7 +169,7 @@ priv def index_content(
   links: List<(String, String)>,
 ) -> String
 
-  lines: List<String> = [
+  lines = [
     header(version),
     "",
     "# The packed text for a zone, found through the region before its",
@@ -234,14 +234,14 @@ end
 
 priv def version_content(version: String) -> String
   triple = "\"\"\""
-  lines: List<String> = [
+  lines = [
     header(version),
     "",
     "@doc #{triple}",
     "The IANA tz database release the zone data came from, such as",
     "`2026c`.",
     triple,
-    "const IANA_VERSION: String = #{quote(version)}"
+    "const IANA_VERSION = #{quote(version)}"
   ]
   String.join(lines, "\n") <> "\n"
 end
@@ -272,7 +272,7 @@ priv def sort_strings(items: List<String>) -> List<String>
   half = items.length() / 2
   left = sort_strings(items.slice(0, half))
   right = sort_strings(items.slice(half, items.length() - half))
-  merged: List<String> = List.new()
+  merged: List<String> = []
   i = 0
   j = 0
 

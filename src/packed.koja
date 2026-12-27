@@ -19,12 +19,12 @@ alias TimeZone.Transition
 # A string that does not decode is a generator bug, so `unpack` traps
 # instead of failing.
 
-priv const FIELD: String = ";"
-priv const ITEM: String = ","
-priv const DAYS_PER_WEEK: Int = 7
+priv const FIELD = ";"
+priv const ITEM = ","
+priv const DAYS_PER_WEEK = 7
 
 priv def pack(rules: Rules) -> String
-  fields: List<String> = ["#{rules.initial.seconds}", pack_rule(rules.final)]
+  fields = ["#{rules.initial.seconds}", pack_rule(rules.final)]
 
   for transition in rules.transitions
     fields = fields.append(
@@ -39,7 +39,7 @@ priv def unpack(identifier: String, text: String) -> Rules
   fields = text.split(FIELD)
   initial = unpack_int(field(fields, 0, text))
   final = unpack_rule(field(fields, 1, text), text)
-  transitions: List<Transition> = List.new()
+  transitions: List<Transition> = []
   index = 2
 
   while index < fields.length()
