@@ -29,7 +29,11 @@ jobs:
         id: latest
         run: |
           set -euo pipefail
-          current=$(sed -n 's/^const IANA_VERSION: String = "\(.*\)"$/\1/p' src/data/version.koja)
+          current=$(sed -n 's/^const IANA_VERSION.* = "\(.*\)"$/\1/p' src/data/version.koja)
+          if [ -z "$current" ]; then
+            echo "error: cannot read IANA_VERSION from src/data/version.koja" >&2
+            exit 1
+          fi
           tmp=$(mktemp -d)
           curl -fsSL https://data.iana.org/time-zones/tzdata-latest.tar.gz -o "$tmp/tzdata.tar.gz"
           latest=$(tar -xzOf "$tmp/tzdata.tar.gz" version | tr -d '[:space:]')
